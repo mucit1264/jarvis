@@ -18,10 +18,19 @@ llm = build_llm(cfg["llm"])
 stm = ShortTermMemory(cfg["memory"]["short_term_turns"])
 ltm = LongTermMemory(os.path.expanduser(cfg["memory"]["db_path"]))
 PAIRED = set()          # tokens of paired devices
-def auth(token: str):
-    if cfg["pairing_token"] not in ("CHANGE_ME", "") and token != cfg["pairing_token"]:
-        raise HTTPException(401, "invalid token")
-    if token not in PAIRED: raise HTTPException(401, "not paired")
+
+# --- Mobil PWA istemcisi sunucudan servis edilir: http://<pc-ip>:8765/app ---
+_PWA_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         "..", "clients", "mobile-pwa"))
+if os.path.isdir(_PWA_DIR):
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/app", StaticFiles(directory=_PWA_DIR, html=True), name="pwa")
+    @app.get("/")
+    async def root():
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse("/app")
+    log.info("mobil PWA istemcisi /app altinda servis ediliyor")
+
 @app.get("/health")
 async def health(): return {"status": "ok", "plugins": [p.meta for p in plugins.plugins]}
 @app.post("/ask")

@@ -25,8 +25,8 @@ function talk(text) { const u = new SpeechSynthesisUtterance(text); speechSynthe
 async function pair() {
   const r = await fetch(`${SERVER}/pair?ws_url=${encodeURIComponent(SERVER)}`).then(r => r.json());
   token = r.token; localStorage.token = token;
-  const img = new Image(); img.src = "data:image/png;base64," + r.qr_base64;
-  document.getElementById("chat").append(img);
+  add("jarvis", "Eslesti! Artik komut yazabilir veya mikrofona basabilirsin.");
+  connect();   // token alindi, hemen baglan
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 if (token) connect();

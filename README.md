@@ -39,3 +39,12 @@ Yerel: `ollama pull llama3.1:8b` + `docker compose --profile local-llm up -d`.
     - Tüm cihazlar master token ile ya da `GET /pair` ile üretilen cihaz-başına QR token ile bağlanır.
     - Sahte/eksik token WS el sıkışmasında reddedilir (otomatik testle doğrulandı).
     - `POST /ask` REST ucu: `{"text": "saat kaç"}` → `{"reply": "...", "via": "time|llm|error"}`.
+
+    ## Telefona kurulum (Android/iOS, 2 dakika)
+    1. Core'u bir bilgisayarda kur ve çalıştır (yukarıdaki tek satır).
+    2. Bilgisayarın yerel IP'sini bul (`ip a` / `ipconfig`) — ör. `192.168.1.10`.
+    3. Telefonda aynı Wi-Fi'da `http://192.168.1.10:8765` adresini aç → PWA otomatik açılır,
+       "QR ile Eşleş" düğmesine bas → token kaydedilir, bağlantı kurulur.
+    4. Tarayıcı menüsünden "Ana ekrana ekle" → tam ekran uygulama olur (ikonu ile birlikte).
+    Ev dışından bağlanmak için bilgisayara Tailscale kur; telefonda aynı adrese
+    `http://100.x.y.z:8765` (tailnet IP) yaz.
