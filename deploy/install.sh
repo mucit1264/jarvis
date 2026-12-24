@@ -9,7 +9,7 @@ elif command -v brew >/dev/null; then brew install python ffmpeg git
 else echo "Python 3.11+, ffmpeg ve git'i elle kurun."; fi
 # 2) Proje (zip'ten de çalışır: bu dosyalar zaten mevcut klasördeyse atla)
 if [ ! -d "$JARVIS_DIR/server" ]; then
-  REPO_URL="${JARVIS_REPO:-https://github.com/SENIN_HESAP/jarvis.git}"
+  REPO_URL="${JARVIS_REPO:-https://github.com/mucit1264/jarvis.git}"
   git clone "$REPO_URL" "$JARVIS_DIR" || { echo "Repo bulunamadı; zip'i $JARVIS_DIR içine açın ve tekrar çalıştırın."; exit 1; }
 fi
 cd "$JARVIS_DIR/server"

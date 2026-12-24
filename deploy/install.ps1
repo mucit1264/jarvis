@@ -14,7 +14,7 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
 }
 # 2) Proje
 if (-not (Test-Path "$JarvisDir\server")) {
-  $RepoUrl = if ($env:JARVIS_REPO) { $env:JARVIS_REPO } else { "https://github.com/SENIN_HESAP/jarvis.git" }
+  $RepoUrl = if ($env:JARVIS_REPO) { $env:JARVIS_REPO } else { "https://github.com/mucit1264/jarvis.git" }
   git clone $RepoUrl $JarvisDir
   if ($LASTEXITCODE -ne 0) { throw "Repo bulunamadı; zip'i $JarvisDir icine acip tekrar calistirin." }
 }
