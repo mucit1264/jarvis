@@ -1,0 +1,11 @@
+{
+  "productName": "JARVIS",
+  "identifier": "com.jarvis.desktop",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "windows": [{ "title": "JARVIS", "width": 420, "height": 560, "visible": false }],
+    "trayIcon": { "iconPath": "icons/icon.png" }
+  },
+  "bundle": { "active": true, "targets": "all" },
+  "plugins": { "global-shortcut": { "shortcuts": ["Alt+Space"] } }
+}

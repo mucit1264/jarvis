@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  jarvis-core:
+    build: { context: ../server, dockerfile: ../deploy/Dockerfile }
+    container_name: jarvis-core
+    ports: ["8765:8765"]
+    volumes:
+      - jarvis-config:/root/.jarvis
+      - ../server/plugins:/app/plugins   # yeni eklentiyi buraya at, /admin/plugins/reload
+    environment:
+      - JARVIS_CONFIG=/root/.jarvis/config.json
+    restart: unless-stopped
+    # Yerel LLM kullanıyorsan Ollama'yı da ayağa kaldır:
+  ollama:
+    image: ollama/ollama:latest
+    volumes: ["ollama-models:/root/.ollama"]
+    ports: ["11434:11434"]
+    restart: unless-stopped
+    profiles: ["local-llm"]
+volumes:
+  jarvis-config:
+  ollama-models:

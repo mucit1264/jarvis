@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  body{font-family:system-ui;max-width:480px;margin:0 auto;padding:16px;background:#0b0f17;color:#e8e8e8}
+  #chat{height:60vh;overflow-y:auto}.msg{margin:8px 0;padding:10px;border-radius:12px;background:#1a2030}
+  .me{background:#0e3a5c;text-align:right}
+  input{width:70%;padding:12px;border-radius:8px;border:1px solid #333;background:#111722;color:#fff}
+  button{padding:12px;border-radius:8px;border:none;background:#3b82f6;color:#fff}
+</style></head><body>
+<h2>🤖 JARVIS</h2>
+<div id="chat"></div>
+<input id="txt" placeholder="Komut yaz..."><button onclick="uiSend()">Gönder</button>
+<button onclick="speak()">🎙️</button>
+<button onclick="pair()">QR ile Eşleş</button>
+<script src="app.js"></script></body></html>

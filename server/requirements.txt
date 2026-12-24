@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+qrcode[pil]>=7.4
+faster-whisper>=1.0          # STT (yerel)
+openwakeword>=0.6            # wake word (yerel)
+piper-tts>=1.2               # TTS (yerel, opsiyonel)
+edge-tts>=6.1                # TTS (bulut, opsiyonel)
+chromadb>=0.5                 # vektör DB (yoksa SQLite fallback)

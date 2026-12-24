@@ -1,0 +1,19 @@
+    <!doctype html>
+    <html lang="tr"><head><meta charset="utf-8">
+    <title>JARVIS</title><style>
+      body{font-family:system-ui;margin:0;background:#0b0f17;color:#e8e8e8;display:flex;flex-direction:column;height:100vh}
+      #chat{flex:1;overflow-y:auto;padding:12px}
+      .msg{margin:6px 0;padding:10px;border-radius:12px;background:#1a2030}
+      .me{background:#0e3a5c;text-align:right}
+      #bar{display:flex;gap:6px;padding:10px;border-top:1px solid #222}
+      input{flex:1;padding:10px;border-radius:8px;border:1px solid #333;background:#111722;color:#fff}
+      button{padding:10px;border:none;border-radius:8px;background:#3b82f6;color:#fff;cursor:pointer}
+    </style></head><body>
+    <div id="chat"></div>
+    <div id="bar">
+      <input id="txt" placeholder="Komut yaz...">
+      <button onclick="uiSend()">Gönder</button>
+      <button onclick="recordAndSend()">🎙️</button>
+    </div>
+    <script src="app.js"></script>
+    </body></html>
